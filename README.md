@@ -28,10 +28,23 @@ Install mutagen:
 - Inside a virtual environment:
   - `pip install mutagen`
 
+## Quick install (Unix/macOS)
+Use the lightweight shell wrapper and installer provided:
+```
+# From the project root
+chmod +x install.sh bin/set-tags
+# Optionally set a custom PREFIX (default is /usr/local)
+PREFIX=/usr/local ./install.sh
+
+# Now the command is available on your PATH
+set-tags --help
+```
+The wrapper invokes Python and runs `set_tags.py`. To point the wrapper to a different location of set_tags.py, set the environment variable `SET_TAGS_PY`.
+
 ## Usage
 Basic syntax:
 ```
-python3 set_tags.py PATH [--artist NAME] [--album NAME] [--title NAME] [--albumartist NAME] [--auto-from-name] [--cover /path/to/image.jpg|.png] [--dry-run]
+set-tags PATH [--artist NAME] [--album NAME] [--title NAME] [--albumartist NAME] [--auto-from-name] [--cover /path/to/image.jpg|.png] [--dry-run]
 ```
 
 Where `PATH` is either a single audio file or a directory containing audio files.
@@ -39,33 +52,33 @@ Where `PATH` is either a single audio file or a directory containing audio files
 ### Examples
 - Single file: set artist/album/title
 ```
-python3 set_tags.py "/music/song.mp3" --artist "The Band" --album "The Album" --title "The Song"
+set-tags "/music/song.mp3" --artist "The Band" --album "The Album" --title "The Song"
 ```
 
 - Directory: set shared artist/album for all files
 ```
-python3 set_tags.py "/music/AlbumDir" --artist "The Band" --album "The Album"
+set-tags "/music/AlbumDir" --artist "The Band" --album "The Album"
 ```
 
 - Derive title and track from filename (e.g., `04 None but my own.mp3` → title="None but my own", track=4):
 ```
-python3 set_tags.py "/music/AlbumDir" --auto-from-name
+set-tags "/music/AlbumDir" --auto-from-name
 ```
 If `--title` is also provided, it overrides filename-derived titles.
 
 - Embed album cover image for all files in a directory:
 ```
-python3 set_tags.py "/music/AlbumDir" --cover "/art/album.jpg"
+set-tags "/music/AlbumDir" --cover "/art/album.jpg"
 ```
 
 - Combine: set common tags, auto title/track per file, and embed cover:
 ```
-python3 set_tags.py "/music/AlbumDir" --artist "The Band" --album "The Album" --auto-from-name --cover "/art/cover.png"
+set-tags "/music/AlbumDir" --artist "The Band" --album "The Album" --auto-from-name --cover "/art/cover.png"
 ```
 
 - Preview (no changes made):
 ```
-python3 set_tags.py "/music/AlbumDir" --auto-from-name --cover "/art/album.jpg" --dry-run
+set-tags "/music/AlbumDir" --auto-from-name --cover "/art/album.jpg" --dry-run
 ```
 
 ## Filename parsing rules (`--auto-from-name`)
@@ -99,8 +112,8 @@ Note: Embedded artwork increases the size of each audio file by the image size.
 ## Development
 - Run with the system Python:
   - `python3 set_tags.py --help`
-- Or via the venv’s Python (activation not required):
-  - `./venv/bin/python set_tags.py --help`
+- Or via the wrapper after install:
+  - `set-tags --help`
 
 ## License
-MIT 
+MIT (see LICENSE)
